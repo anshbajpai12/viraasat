@@ -1,0 +1,16 @@
+version: "3.9"
+services:
+  postgres:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: viraasat_user
+      POSTGRES_PASSWORD: viraasat_pass
+      POSTGRES_DB: viraasat_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - viraasat_pg_data:/var/lib/postgresql/data
+
+volumes:
+  viraasat_pg_data:

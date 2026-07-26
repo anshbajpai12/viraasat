@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  /* Palette — grounded in dye & material traditions of Indian handicrafts */
+  --paper: #efe8d8;       /* handmade khadi paper */
+  --ink: #241f1c;         /* charcoal ink */
+  --madder: #a23b33;      /* madder-root red, block-printing dye */
+  --indigo: #2b3a55;      /* natural indigo dye */
+  --brass: #c08a28;       /* brass & marigold, used for price/CTA */
+  --clay: #8c5a3c;        /* terracotta clay, supporting neutral */
+  --paper-dim: #e3dac6;   /* slightly deeper paper tone for cards */
+  --line: #d8cdb2;        /* hairline dividers */
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-madder: var(--madder);
+  --color-indigo: var(--indigo);
+  --color-brass: var(--brass);
+  --color-clay: var(--clay);
+  --color-paper-dim: var(--paper-dim);
+  --color-line: var(--line);
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-work-sans);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+}
+
+/* Signature element: a repeating block-print inspired border, used once
+   to frame the hero — evokes the stamped borders on Bagru/Sanganeri
+   printed textiles without leaning on numbered-step decoration. */
+.block-print-border {
+  border-top: 3px solid var(--madder);
+  border-bottom: 3px solid var(--madder);
+  background-image: radial-gradient(var(--madder) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  background-position: center 1px;
+  height: 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fade-up {
+    animation: fadeUp 0.6s ease-out both;
+  }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
